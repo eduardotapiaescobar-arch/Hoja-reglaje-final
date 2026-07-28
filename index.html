@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Ajustes</title>
+    <style>
+        :root {
+            --primary-color: #007aff;
+            --bg-color: #f2f2f7;
+            --card-bg: #ffffff;
+            --text-color: #1d1d1f;
+            --border-color: #c7c7cc;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6d6d72;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .row-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #efeff4;
+        }
+
+        .row-field:last-child {
+            border-bottom: none;
+        }
+
+        .row-field span {
+            font-size: 0.95rem;
+        }
+
+        .row-field input {
+            border: none;
+            background: transparent;
+            text-align: right;
+            font-size: 1rem;
+            color: #3a3a3c;
+            width: 55%;
+            outline: none;
+        }
+
+        .segmented-control {
+            display: flex;
+            background-color: #e5e5ea;
+            border-radius: 8px;
+            padding: 2px;
+            margin-top: 6px;
+        }
+
+        .segmented-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            color: #000;
+        }
+
+        .segmented-btn.active {
+            background-color: #fff;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .opciones-verticales {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .btn-opcion {
+            background-color: #e5e5ea;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            color: #1d1d1f;
+        }
+
+        .btn-opcion.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .diametro-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .diametro-btn {
+            background-color: #e5e5ea;
+            border: none;
+            padding: 10px 0;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .diametro-btn.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .btn-save { background-color: #007aff; color: #fff; }
+        .btn-export { background-color: #34c759; color: #fff; }
+        .btn-delete { background-color: transparent; color: #ff3b30; }
+
+        .btn-add-banco {
+            background-color: #e5e5ea;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-trash {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #ff3b30;
+            padding: 0 4px;
+        }
+
+        .hidden { display: none !important; }
+        
+        .contador-texto {
+            text-align: center;
+            color: #6d6d72;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hoja de ajustes</h1>
+    
+    <!-- LÍNEA -->
+    <div class="section">
+        <div class="section-header">Línea</div>
+        <div class="segmented-control" id="seg-linea">
+            <button type="button" class="segmented-btn active" onclick="setVal('linea', 'LH1', this)">LH1</button>
+            <button type="button" class="segmented-btn" onclick="setVal('linea', 'LH2', this)">LH2</button>
+            <button type="button" class="segmented-btn" onclick="setVal('linea', 'LH3', this)">LH3</button>
+            <button type="button" class="segmented-btn" onclick="setVal('linea', 'CLT4', this)">CLT4</button>
+            <button type="button" class="segmented-btn" onclick="setVal('linea', 'CLT5', this)">CLT5</button>
+            <button type="button" class="segmented-btn" onclick="setVal('linea', 'CLA6', this)">CLA6</button>
+        </div>
+    </div>
+
+    <!-- RECETA -->
+    <div class="section">
+        <div class="section-header">Receta</div>
+        <div class="opciones-verticales" id="grid-receta">
+            <button type="button" class="btn-opcion active" onclick="setRecetaOpcion('85%PA6+15%PA6/6.6', this)">85%PA6+15%PA6/6.6</button>
+            <button type="button" class="btn-opcion" onclick="setRecetaOpcion('70%PA6+30%PA6/6.6', this)">70%PA6+30%PA6/6.6</button>
+            <button type="button" class="btn-opcion" onclick="setRecetaOpcion('50%PA6+50%PA6/6.6', this)">50%PA6+50%PA6/6.6</button>
+            <button type="button" class="btn-opcion" onclick="setRecetaOpcion('100%PA6', this)">100%PA6</button>
+        </div>
+    </div>
+
+    <!-- RECICLADO -->
+    <div class="section">
+        <div class="section-header">Reciclado</div>
+        <div class="segmented-control">
+            <button type="button" class="segmented-btn" id="rec-si" onclick="setReciclado('Sí')">Sí</button>
+            <button type="button" class="segmented-btn active" id="rec-no" onclick="setReciclado('No')">No</button>
+        </div>
+        <div id="seccion-porcentaje" class="hidden" style="margin-top: 10px;">
+            <div class="section-header" style="margin-bottom: 6px;">Porcentaje Reciclado</div>
+            <div class="segmented-control" id="seg-porcentaje">
+                <button type="button" class="segmented-btn active" onclick="setVal('porcentajeReciclado', '5%', this)">5%</button>
+                <button type="button" class="segmented-btn" onclick="setVal('porcentajeReciclado', '10%', this)">10%</button>
+                <button type="button" class="segmented-btn" onclick="setVal('porcentajeReciclado', '20%', this)">20%</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERIA PRIMA -->
+    <div class="section">
+        <div class="section-header">Materia Prima</div>
+        <div class="opciones-verticales" id="grid-materia">
+            <button type="button" class="btn-opcion active" onclick="setMateriaOpcion('ALPHALON36+UBEMTX1', this)">ALPHALON36+UBEMTX1</button>
+            <button type="button" class="btn-opcion" onclick="setMateriaOpcion('ALPHALON36+HYG-440', this)">ALPHALON36+HYG-440</button>
+            <button type="button" class="btn-opcion" onclick="setMateriaOpcion('HY-3400A+HYG440', this)">HY-3400A+HYG440</button>
+            <button type="button" class="btn-opcion" onclick="setMateriaOpcion('ALPHALON36', this)">ALPHALON36</button>
+            <button type="button" class="btn-opcion" onclick="setMateriaOpcion('HY-3400A', this)">HY-3400A</button>
+        </div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="section">
+        <div class="section-header">Perfil</div>
+        <div class="segmented-control" id="seg-perfil">
+            <button type="button" class="segmented-btn active" onclick="setVal('perfil', 'CA', this)">CA</button>
+            <button type="button" class="segmented-btn" onclick="setVal('perfil', 'RO', this)">RO</button>
+            <button type="button" class="segmented-btn" onclick="setVal('perfil', 'HE', this)">HE</button>
+            <button type="button" class="segmented-btn" onclick="setVal('perfil', 'ON', this)">ON</button>
+            <button type="button" class="segmented-btn" onclick="setVal('perfil', 'SP', this)">SP</button>
+        </div>
+    </div>
+
+    <!-- DIÁMETRO -->
+    <div class="section">
+        <div class="section-header">Diámetro</div>
+        <div class="diametro-grid">
+            <button type="button" class="diametro-btn active" onclick="setDiametro('160', this)">160</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('180', this)">180</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('200', this)">200</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('240', this)">240</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('270', this)">270</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('300', this)">300</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('330', this)">330</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('350', this)">350</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('400', this)">400</button>
+            <button type="button" class="diametro-btn" onclick="setDiametro('450', this)">450</button>
+        </div>
+    </div>
+
+    <!-- COLOR -->
+    <div class="section">
+        <div class="section-header">Color</div>
+        <div class="row-field">
+            <span>Color</span>
+            <input type="text" id="input-color" placeholder="Ej: Natural, Negro..." style="text-transform: uppercase;">
+        </div>
+    </div>
+
+    <!-- CUANTOS HILOS -->
+    <div class="section">
+        <div class="section-header">Cuantos Hilos</div>
+        <div class="segmented-control" id="seg-hilos">
+            <button type="button" class="segmented-btn active" onclick="setVal('hilos', '1', this)">1</button>
+            <button type="button" class="segmented-btn" onclick="setVal('hilos', '2', this)">2</button>
+            <button type="button" class="segmented-btn" onclick="setVal('hilos', '4', this)">4</button>
+            <button type="button" class="segmented-btn" onclick="setVal('hilos', '6', this)">6</button>
+            <button type="button" class="segmented-btn" onclick="setVal('hilos', '8', this)">8</button>
+        </div>
+    </div>
+
+    <!-- MATRIZ -->
+    <div class="section">
+        <div class="section-header">Matriz</div>
+        <div class="row-field">
+            <span>Matriz</span>
+            <input type="text" id="input-matriz" placeholder="Ej: A1, B2..." style="text-transform: uppercase;">
+        </div>
+    </div>
+
+    <!-- COEX -->
+    <div class="section">
+        <div class="section-header">Coex</div>
+        <div class="segmented-control">
+            <button type="button" class="segmented-btn" id="coex-si" onclick="setCoex('Sí')">Sí</button>
+            <button type="button" class="segmented-btn active" id="coex-no" onclick="setCoex('No')">No</button>
+        </div>
+        <div id="seccion-coex" class="hidden" style="margin-top: 10px;">
+            <div class="row-field"><span>Velocidad COEX</span><input type="tel" inputmode="decimal" id="vCoex" placeholder="0 - 10000"></div>
+            <div class="row-field"><span>Zona 1</span><input type="tel" inputmode="decimal" id="cxZ1" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 2</span><input type="tel" inputmode="decimal" id="cxZ2" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 3</span><input type="tel" inputmode="decimal" id="cxZ3" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 4</span><input type="tel" inputmode="decimal" id="cxZ4" placeholder="°C"></div>
+            <div class="row-field"><span>Zona A</span><input type="tel" inputmode="decimal" id="cxZA" placeholder="°C"></div>
+            <div class="row-field"><span>Zona B</span><input type="tel" inputmode="decimal" id="cxZB" placeholder="°C"></div>
+        </div>
+    </div>
+
+    <!-- EXTRUSORA 1 -->
+    <div class="section">
+        <div class="section-header">Extrusora 1</div>
+        <div class="row-field"><span>Velocidad Extrusora 1</span><input type="tel" inputmode="decimal" id="vExt1" placeholder="RPM"></div>
+        <div class="row-field"><span>Porcentaje Carpo 1</span><input type="tel" inputmode="decimal" id="cExt1" placeholder="0 - 15"></div>
+        <div class="row-field"><span>Zona 1</span><input type="tel" inputmode="decimal" id="e1z1" placeholder="°C"></div>
+        <div class="row-field"><span>Zona 2</span><input type="tel" inputmode="decimal" id="e1z2" placeholder="°C"></div>
+        <div class="row-field"><span>Zona 3</span><input type="tel" inputmode="decimal" id="e1z3" placeholder="°C"></div>
+        <div class="row-field"><span>Zona 4</span><input type="tel" inputmode="decimal" id="e1z4" placeholder="°C"></div>
+        <div class="row-field"><span>Zona A</span><input type="tel" inputmode="decimal" id="e1za" placeholder="°C"></div>
+        <div class="row-field"><span>Zona B</span><input type="tel" inputmode="decimal" id="e1zb" placeholder="°C"></div>
+        <div class="row-field"><span>Zona C</span><input type="tel" inputmode="decimal" id="e1zc" placeholder="°C"></div>
+    </div>
+
+    <!-- EXTRUSORA 2 -->
+    <div class="section">
+        <div class="section-header">Agregar otra extrusora</div>
+        <div class="segmented-control">
+            <button type="button" class="segmented-btn" id="ext2-si" onclick="setExt2('Sí')">Sí</button>
+            <button type="button" class="segmented-btn active" id="ext2-no" onclick="setExt2('No')">No</button>
+        </div>
+        <div id="seccion-ext2" class="hidden" style="margin-top: 10px;">
+            <div class="section-header" style="margin-top: 10px; margin-bottom: 6px;">Extrusora 2</div>
+            <div class="row-field"><span>Velocidad Extrusora 2</span><input type="tel" inputmode="decimal" id="vExt2" placeholder="RPM"></div>
+            <div class="row-field"><span>Porcentaje Carpo 2</span><input type="tel" inputmode="decimal" id="cExt2" placeholder="0 - 15"></div>
+            <div class="row-field"><span>Zona 1</span><input type="tel" inputmode="decimal" id="e2z1" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 2</span><input type="tel" inputmode="decimal" id="e2z2" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 3</span><input type="tel" inputmode="decimal" id="e2z3" placeholder="°C"></div>
+            <div class="row-field"><span>Zona 4</span><input type="tel" inputmode="decimal" id="e2z4" placeholder="°C"></div>
+            <div class="row-field"><span>Zona A</span><input type="tel" inputmode="decimal" id="e2za" placeholder="°C"></div>
+            <div class="row-field"><span>Zona B</span><input type="tel" inputmode="decimal" id="e2zb" placeholder="°C"></div>
+            <div class="row-field"><span>Zona C</span><input type="tel" inputmode="decimal" id="e2zc" placeholder="°C"></div>
+        </div>
+    </div>
+
+    <!-- TWIST -->
+    <div class="section">
+        <div class="section-header">Twist</div>
+        <div class="segmented-control">
+            <button type="button" class="segmented-btn" id="twist-si" onclick="setTwist('Sí')">Sí</button>
+            <button type="button" class="segmented-btn active" id="twist-no" onclick="setTwist('No')">No</button>
+        </div>
+        <div id="seccion-twist" class="hidden" style="margin-top: 10px;">
+            <div id="twist-simple" class="row-field">
+                <span>Velocidad Twist</span><input type="tel" inputmode="decimal" id="velocidadTwist" placeholder="Valor">
+            </div>
+            <div id="twist-doble" class="hidden">
+                <div class="row-field"><span>Velocidad Twist Derecho</span><input type="tel" inputmode="decimal" id="twistDer" placeholder="Valor"></div>
+                <div class="row-field"><span>Velocidad Twist Izquierdo</span><input type="tel" inputmode="decimal" id="twistIzq" placeholder="Valor"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIGURACIÓN DE BANCOS -->
+    <div class="section">
+        <div class="section-header">Configuración de Bancos</div>
+        <div class="segmented-control" id="seg-bancos">
+            <button type="button" class="segmented-btn active" onclick="setConfigBancos('Solo un lado', this)">Solo un lado</button>
+            <button type="button" class="segmented-btn" onclick="setConfigBancos('Derecho + Izquierdo', this)">Derecho + Izq.</button>
+        </div>
+    </div>
+
+    <!-- BANCOS DERECHO / CONTROL DE BANCOS -->
+    <div class="section">
+        <div class="section-header" id="header-banco-der">Control de Bancos</div>
+        <div id="container-bancos-der">
+            <div class="row-field"><span>Banco 1</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>Banco 2</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>Banco 3</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+        </div>
+        <button type="button" class="btn-add-banco" onclick="agregarBanco('der')">＋ Añadir Banco</button>
+        <div class="row-field"><span id="label-estiraje">Estiraje</span><input type="tel" inputmode="decimal" id="estDer" placeholder="Decimal"></div>
+        <div class="row-field"><span id="label-retracto">Retracto</span><input type="tel" inputmode="decimal" id="retDer" placeholder="%"></div>
+    </div>
+
+    <!-- BANCOS IZQUIERDO -->
+    <div class="section hidden" id="seccion-banco-izq">
+        <div class="section-header">Banco Izquierdo</div>
+        <div id="container-bancos-izq">
+            <div class="row-field"><span>B. Izq 1</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>B. Izq 2</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>B. Izq 3</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+        </div>
+        <button type="button" class="btn-add-banco" onclick="agregarBanco('izq')">＋ Añadir Banco</button>
+        <div class="row-field"><span>Estiraje Izquierdo</span><input type="tel" inputmode="decimal" id="estIzq" placeholder="Decimal"></div>
+        <div class="row-field"><span>Retracto Izquierdo</span><input type="tel" inputmode="decimal" id="retIzq" placeholder="%"></div>
+    </div>
+
+    <!-- HORNOS DE ESTIRAJE -->
+    <div class="section">
+        <div class="section-header" id="header-horno-est">Hornos de Estiraje</div>
+        <div id="container-hornos-est">
+            <div class="row-field"><span>Horno Estiraje T1</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+            <div class="row-field"><span>Horno Estiraje T2</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+        </div>
+        <button type="button" class="btn-add-banco" onclick="agregarHorno('est')">＋ Añadir Horno Estiraje</button>
+    </div>
+
+    <!-- HORNOS DE RETRACTO -->
+    <div class="section">
+        <div class="section-header" id="header-horno-ret">Hornos de Retracto</div>
+        <div id="container-hornos-ret">
+            <div class="row-field"><span>Horno Retracto T1</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+            <div class="row-field"><span>Horno Retracto T2</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+        </div>
+        <button type="button" class="btn-add-banco" onclick="agregarHorno('ret')">＋ Añadir Horno Retracto</button>
+    </div>
+
+    <!-- GESTIÓN DE MEMORIA -->
+    <div class="section">
+        <div class="section-header">Gestión de Memoria</div>
+        <button type="button" class="btn-action btn-save" onclick="guardarRegistro()">Guardar ajuste</button>
+        <div class="contador-texto">Registros en memoria: <span id="contador-reg">0</span></div>
+        <button type="button" class="btn-action btn-export" id="btn-export" onclick="exportarExcel()" disabled>Exportar Excel</button>
+        <button type="button" class="btn-action btn-delete" onclick="borrarMemoria()">Borrar memoria</button>
+    </div>
+
+</div>
+
+<script>
+    let state = {
+        linea: "LH1",
+        receta: "85%PA6+15%PA6/6.6",
+        tieneReciclado: "No",
+        porcentajeReciclado: "5%",
+        materiaPrima: "ALPHALON36+UBEMTX1",
+        perfil: "CA",
+        diametro: "160",
+        hilos: "1",
+        tieneCoex: "No",
+        tieneExt2: "No",
+        tieneTwist: "No",
+        configBancos: "Solo un lado"
+    };
+
+    let registros = JSON.parse(localStorage.getItem('registrosAppWeb') || '[]');
+    actualizarContador();
+
+    function setVal(key, val, element) {
+        state[key] = val;
+        let parent = element.parentElement;
+        Array.from(parent.children).forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function setRecetaOpcion(val, element) {
+        state.receta = val;
+        let parent = element.parentElement;
+        Array.from(parent.children).forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function setMateriaOpcion(val, element) {
+        state.materiaPrima = val;
+        let parent = element.parentElement;
+        Array.from(parent.children).forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function setDiametro(val, element) {
+        state.diametro = val;
+        document.querySelectorAll('.diametro-btn').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+    }
+
+    function setReciclado(val) {
+        state.tieneReciclado = val;
+        document.getElementById('rec-si').classList.toggle('active', val === 'Sí');
+        document.getElementById('rec-no').classList.toggle('active', val === 'No');
+        document.getElementById('seccion-porcentaje').classList.toggle('hidden', val === 'No');
+    }
+
+    function setCoex(val) {
+        state.tieneCoex = val;
+        document.getElementById('coex-si').classList.toggle('active', val === 'Sí');
+        document.getElementById('coex-no').classList.toggle('active', val === 'No');
+        document.getElementById('seccion-coex').classList.toggle('hidden', val === 'No');
+    }
+
+    function setExt2(val) {
+        state.tieneExt2 = val;
+        document.getElementById('ext2-si').classList.toggle('active', val === 'Sí');
+        document.getElementById('ext2-no').classList.toggle('active', val === 'No');
+        document.getElementById('seccion-ext2').classList.toggle('hidden', val === 'No');
+    }
+
+    function setTwist(val) {
+        state.tieneTwist = val;
+        document.getElementById('twist-si').classList.toggle('active', val === 'Sí');
+        document.getElementById('twist-no').classList.toggle('active', val === 'No');
+        document.getElementById('seccion-twist').classList.toggle('hidden', val === 'No');
+    }
+
+    function setConfigBancos(val, element) {
+        state.configBancos = val;
+        let parent = element.parentElement;
+        Array.from(parent.children).forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+
+        let esDoble = val === 'Derecho + Izquierdo';
+        document.getElementById('header-banco-der').textContent = esDoble ? 'Banco Derecho' : 'Control de Bancos';
+        document.getElementById('header-horno-est').textContent = esDoble ? 'Hornos de Estiraje Derecho' : 'Hornos de Estiraje';
+        document.getElementById('header-horno-ret').textContent = esDoble ? 'Hornos de Retracto Derecho' : 'Hornos de Retracto';
+
+        document.getElementById('seccion-banco-izq').classList.toggle('hidden', !esDoble);
+        document.getElementById('twist-simple').classList.toggle('hidden', esDoble);
+        document.getElementById('twist-doble').classList.toggle('hidden', !esDoble);
+
+        actualizarEtiquetasBancos('der');
+        actualizarEtiquetasHornos('est');
+        actualizarEtiquetasHornos('ret');
+    }
+
+    function agregarBanco(lado) {
+        let container = document.getElementById(lado === 'der' ? 'container-bancos-der' : 'container-bancos-izq');
+        let div = document.createElement('div');
+        div.className = 'row-field';
+        div.innerHTML = `
+            <span></span>
+            <div style="display: flex; align-items: center;">
+                <input type="tel" inputmode="decimal" placeholder="m/mn" style="width: 110px; text-align: right;">
+                <button type="button" class="btn-trash" onclick="eliminarElemento(this, '${lado}', 'banco')">🗑️</button>
+            </div>
+        `;
+        container.appendChild(div);
+        actualizarEtiquetasBancos(lado);
+    }
+
+    function agregarHorno(tipo) {
+        let container = document.getElementById(tipo === 'est' ? 'container-hornos-est' : 'container-hornos-ret');
+        let div = document.createElement('div');
+        div.className = 'row-field';
+        div.innerHTML = `
+            <span></span>
+            <div style="display: flex; align-items: center;">
+                <input type="tel" inputmode="decimal" placeholder="°C" style="width: 110px; text-align: right;">
+                <button type="button" class="btn-trash" onclick="eliminarElemento(this, '${tipo}', 'horno')">🗑️</button>
+            </div>
+        `;
+        container.appendChild(div);
+        actualizarEtiquetasHornos(tipo);
+    }
+
+    function eliminarElemento(btn, target, tipo) {
+        let container = btn.closest('.row-field').parentElement;
+        if (container.children.length > 1) {
+            btn.closest('.row-field').remove();
+            if (tipo === 'banco') actualizarEtiquetasBancos(target);
+            if (tipo === 'horno') actualizarEtiquetasHornos(target);
+        } else {
+            alert("Debe mantener al menos un elemento.");
+        }
+    }
+
+    function actualizarEtiquetasBancos(lado) {
+        let container = document.getElementById(lado === 'der' ? 'container-bancos-der' : 'container-bancos-izq');
+        let esDoble = state.configBancos === 'Derecho + Izquierdo';
+        Array.from(container.children).forEach((child, index) => {
+            let span = child.querySelector('span');
+            if (lado === 'der') {
+                span.textContent = esDoble ? `B. Der ${index + 1}` : `Banco ${index + 1}`;
+            } else {
+                span.textContent = `B. Izq ${index + 1}`;
+            }
+        });
+    }
+
+    function actualizarEtiquetasHornos(tipo) {
+        let container = document.getElementById(tipo === 'est' ? 'container-hornos-est' : 'container-hornos-ret');
+        let esDoble = state.configBancos === 'Derecho + Izquierdo';
+        let nombreBase = tipo === 'est' ? (esDoble ? 'H. Estiraje Der' : 'Horno Estiraje') : (esDoble ? 'H. Retracto Der' : 'Horno Retracto');
+        
+        Array.from(container.children).forEach((child, index) => {
+            let span = child.querySelector('span');
+            span.textContent = `${nombreBase} T${index + 1}`;
+        });
+    }
+
+    function guardarRegistro() {
+        let bancosDerArr = [];
+        document.querySelectorAll('#container-bancos-der input').forEach(i => bancosDerArr.push(i.value.trim() || '0'));
+
+        let bancosIzqArr = [];
+        if (state.configBancos === 'Derecho + Izquierdo') {
+            document.querySelectorAll('#container-bancos-izq input').forEach(i => bancosIzqArr.push(i.value.trim() || '0'));
+        }
+
+        let hornosEstArr = [];
+        document.querySelectorAll('#container-hornos-est input').forEach(i => hornosEstArr.push(i.value.trim() || '0'));
+
+        let hornosRetArr = [];
+        document.querySelectorAll('#container-hornos-ret input').forEach(i => hornosRetArr.push(i.value.trim() || '0'));
+
+        let nuevoReg = {
+            fecha: new Date().toLocaleString(),
+            linea: state.linea,
+            receta: state.receta,
+            tieneReciclado: state.tieneReciclado,
+            porcentajeReciclado: state.tieneReciclado === 'Sí' ? state.porcentajeReciclado : 'N/A',
+            materiaPrima: state.materiaPrima,
+            perfil: state.perfil,
+            diametro: state.diametro,
+            color: document.getElementById('input-color').value.trim() || 'N/A',
+            hilos: state.hilos,
+            matriz: document.getElementById('input-matriz').value.trim() || 'N/A',
+            
+            coex: state.tieneCoex,
+            vCoex: state.tieneCoex === 'Sí' ? (document.getElementById('vCoex').value.trim() || '0') : 'N/A',
+            cxZ1: state.tieneCoex === 'Sí' ? (document.getElementById('cxZ1').value.trim() || '0') : 'N/A',
+            cxZ2: state.tieneCoex === 'Sí' ? (document.getElementById('cxZ2').value.trim() || '0') : 'N/A',
+            cxZ3: state.tieneCoex === 'Sí' ? (document.getElementById('cxZ3').value.trim() || '0') : 'N/A',
+            cxZ4: state.tieneCoex === 'Sí' ? (document.getElementById('cxZ4').value.trim() || '0') : 'N/A',
+            cxZA: state.tieneCoex === 'Sí' ? (document.getElementById('cxZA').value.trim() || '0') : 'N/A',
+            cxZB: state.tieneCoex === 'Sí' ? (document.getElementById('cxZB').value.trim() || '0') : 'N/A',
+
+            vExt1: document.getElementById('vExt1').value.trim() || '0',
+            cExt1: document.getElementById('cExt1').value.trim() || '0',
+            e1z1: document.getElementById('e1z1').value.trim() || '0',
+            e1z2: document.getElementById('e1z2').value.trim() || '0',
+            e1z3: document.getElementById('e1z3').value.trim() || '0',
+            e1z4: document.getElementById('e1z4').value.trim() || '0',
+            e1za: document.getElementById('e1za').value.trim() || '0',
+            e1zb: document.getElementById('e1zb').value.trim() || '0',
+            e1zc: document.getElementById('e1zc').value.trim() || '0',
+
+            tieneExt2: state.tieneExt2,
+            vExt2: state.tieneExt2 === 'Sí' ? (document.getElementById('vExt2').value.trim() || '0') : 'N/A',
+            cExt2: state.tieneExt2 === 'Sí' ? (document.getElementById('cExt2').value.trim() || '0') : 'N/A',
+            e2z1: state.tieneExt2 === 'Sí' ? (document.getElementById('e2z1').value.trim() || '0') : 'N/A',
+            e2z2: state.tieneExt2 === 'Sí' ? (document.getElementById('e2z2').value.trim() || '0') : 'N/A',
+            e2z3: state.tieneExt2 === 'Sí' ? (document.getElementById('e2z3').value.trim() || '0') : 'N/A',
+            e2z4: state.tieneExt2 === 'Sí' ? (document.getElementById('e2z4').value.trim() || '0') : 'N/A',
+            e2za: state.tieneExt2 === 'Sí' ? (document.getElementById('e2za').value.trim() || '0') : 'N/A',
+            e2zb: state.tieneExt2 === 'Sí' ? (document.getElementById('e2zb').value.trim() || '0') : 'N/A',
+            e2zc: state.tieneExt2 === 'Sí' ? (document.getElementById('e2zc').value.trim() || '0') : 'N/A',
+
+            tieneTwist: state.tieneTwist,
+            twistSimple: state.tieneTwist === 'Sí' ? (document.getElementById('velocidadTwist').value.trim() || '0') : 'N/A',
+            twistDer: state.tieneTwist === 'Sí' ? (document.getElementById('twistDer').value.trim() || '0') : 'N/A',
+            twistIzq: state.tieneTwist === 'Sí' ? (document.getElementById('twistIzq').value.trim() || '0') : 'N/A',
+
+            configBancos: state.configBancos,
+            bancosDer: bancosDerArr,
+            bancosIzq: bancosIzqArr,
+            hornosEst: hornosEstArr,
+            hornosRet: hornosRetArr
+        };
+
+        registros.push(nuevoReg);
+        localStorage.setItem('registrosAppWeb', JSON.stringify(registros));
+        actualizarContador();
+        limpiarFormulario();
+        alert('¡Ajuste guardado en memoria exitosamente!');
+    }
+
+    function limpiarFormulario() {
+        document.querySelectorAll('input[type="tel"], input[type="text"]').forEach(input => input.value = '');
+
+        document.getElementById('container-bancos-der').innerHTML = `
+            <div class="row-field"><span>Banco 1</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>Banco 2</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>Banco 3</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+        `;
+        document.getElementById('container-bancos-izq').innerHTML = `
+            <div class="row-field"><span>B. Izq 1</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>B. Izq 2</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+            <div class="row-field"><span>B. Izq 3</span><input type="tel" inputmode="decimal" placeholder="m/mn"></div>
+        `;
+        document.getElementById('container-hornos-est').innerHTML = `
+            <div class="row-field"><span>Horno Estiraje T1</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+            <div class="row-field"><span>Horno Estiraje T2</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+        `;
+        document.getElementById('container-hornos-ret').innerHTML = `
+            <div class="row-field"><span>Horno Retracto T1</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+            <div class="row-field"><span>Horno Retracto T2</span><input type="tel" inputmode="decimal" placeholder="°C"></div>
+        `;
+    }
+
+    function actualizarContador() {
+        document.getElementById('contador-reg').innerText = registros.length;
+        document.getElementById('btn-export').disabled = registros.length === 0;
+    }
+
+    function exportarExcel() {
+        if (registros.length === 0) return;
+
+        let csvHeader = "Fecha;Linea;Receta;Tiene_Reciclado;Porcentaje_Reciclado;Materia_Prima;Perfil;Diametro;Color;Cuantos_Hilos;Matriz;" +
+            "Coex;Velocidad_Coex;Coex_Z1;Coex_Z2;Coex_Z3;Coex_Z4;Coex_ZA;Coex_ZB;" +
+            "Ext1_Vel;Ext1_Carpo;Ext1_Z1;Ext1_Z2;Ext1_Z3;Ext1_Z4;Ext1_ZA;Ext1_ZB;Ext1_ZC;" +
+            "Tiene_Ext2;Ext2_Vel;Ext2_Carpo;Ext2_Z1;Ext2_Z2;Ext2_Z3;Ext2_Z4;Ext2_ZA;Ext2_ZB;Ext2_ZC;" +
+            "Tiene_Twist;Velocidad_Twist;Velocidad_Twist_Der;Velocidad_Twist_Izq;" +
+            "Config_Bancos;";
+
+        let maxDerB = 3, maxIzqB = 3, maxEst = 2, maxRet = 2;
+        registros.forEach(r => {
+            if (r.bancosDer && r.bancosDer.length > maxDerB) maxDerB = r.bancosDer.length;
+            if (r.bancosIzq && r.bancosIzq.length > maxIzqB) maxIzqB = r.bancosIzq.length;
+            if (r.hornosEst && r.hornosEst.length > maxEst) maxEst = r.hornosEst.length;
+            if (r.hornosRet && r.hornosRet.length > maxRet) maxRet = r.hornosRet.length;
+        });
+
+        let pfx = state.configBancos === 'Derecho + Izquierdo' ? 'Der_' : '';
+        for (let i = 0; i < maxDerB; i++) csvHeader += `Banco_${pfx}${i+1};`;
+        for (let i = 0; i < maxIzqB; i++) csvHeader += `Banco_Izq_${i+1};`;
+        for (let i = 0; i < maxEst; i++) csvHeader += `Horno_Est_${i+1};`;
+        for (let i = 0; i < maxRet; i++) csvHeader += `Horno_Ret_${i+1};`;
+
+        csvHeader += "\n";
+
+        let csvRows = "";
+        registros.forEach(r => {
+            let row = `${r.fecha};${r.linea};${r.receta};${r.tieneReciclado};${r.porcentajeReciclado};${r.materiaPrima};${r.perfil};${r.diametro};${r.color};${r.hilos};${r.matriz};` +
+                `${r.coex};${r.vCoex};${r.cxZ1};${r.cxZ2};${r.cxZ3};${r.cxZ4};${r.cxZA};${r.cxZB};` +
+                `${r.vExt1};${r.cExt1};${r.e1z1};${r.e1z2};${r.e1z3};${r.e1z4};${r.e1za};${r.e1zb};${r.e1zc};` +
+                `${r.tieneExt2};${r.vExt2};${r.cExt2};${r.e2z1};${r.e2z2};${r.e2z3};${r.e2z4};${r.e2za};${r.e2zb};${r.e2zc};` +
+                `${r.tieneTwist};${r.twistSimple};${r.twistDer};${r.twistIzq};` +
+                `${r.configBancos};`;
+
+            let bDer = r.bancosDer || [];
+            for (let i = 0; i < maxDerB; i++) row += (bDer[i] !== undefined ? bDer[i] : "0") + ";";
+            let bIzq = r.bancosIzq || [];
+            for (let i = 0; i < maxIzqB; i++) row += (bIzq[i] !== undefined ? bIzq[i] : "0") + ";";
+            let hEst = r.hornosEst || [];
+            for (let i = 0; i < maxEst; i++) row += (hEst[i] !== undefined ? hEst[i] : "0") + ";";
+            let hRet = r.hornosRet || [];
+            for (let i = 0; i < maxRet; i++) row += (hRet[i] !== undefined ? hRet[i] : "0") + ";";
+
+            csvRows += row + "\n";
+        });
+
+        let blob = new Blob([csvHeader + csvRows], { type: 'text/csv;charset=utf-8;' });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = 'Reporte_Ajustes_Consolidado.csv';
+        a.click();
+    }
+
+    function borrarMemoria() {
+        if (confirm('¿Estás seguro de borrar toda la memoria?')) {
+            registros = [];
+            localStorage.removeItem('registrosAppWeb');
+            actualizarContador();
+        }
+    }
+</script>
+
+</body>
+</html>
